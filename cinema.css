@@ -168,3 +168,54 @@ h1{width:min(100%,66vh);margin-bottom:13px}
 @media(hover:none){.controls button{min-height:44px}.rail{height:5px}}
 @media(min-aspect-ratio:21/9){.art{background:url(wide.jpg) right 60%/cover no-repeat;width:65vw}}
 body:has(#screen:not([hidden])){overflow:hidden;background:black}
+
+#buffer{width:100%;transform:scaleX(0);transform-origin:left}
+#seek{touch-action:none}
+#screen .hud{transition:opacity .18s ease-out}
+@media(hover:none){
+ .flakes i{box-shadow:none}
+ #screen .controls button,#screen .top button{min-width:40px}
+ #screen #speeds button{min-height:0}
+ #screen #speeds{max-height:calc(100dvh - 120px);overflow-y:auto}
+}
+@media(max-width:365px){#screen .controls button{min-width:32px}}
+html.cinema-wide,html.cinema-wide body{overflow:hidden;overscroll-behavior:none;background:black}
+.cinema-wide :is(.bottom,.top){
+ padding-inline:max(var(--edge),env(safe-area-inset-left)) max(var(--edge),env(safe-area-inset-right))
+}
+/* If the viewport stays portrait, turn the full interactive surface clockwise.
+   When the phone rotates physically, this rule drops out automatically. */
+@media(orientation:portrait){
+ .cinema-wide :is(#screen,#home){
+   position:fixed;inset:0 auto auto 100%;width:100vh;width:100dvh;height:100vw;min-height:0;
+   transform-origin:0 0;transform:rotate(90deg);--edge:4vh;--edge:4dvh
+ }
+ .cinema-wide :is(.bottom,.top){
+   padding-inline:max(var(--edge),env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-bottom))
+ }
+ .cinema-wide .top{padding-block:10px 6vw}
+ .cinema-wide .bottom{padding-block:6vw 10px}
+ .cinema-wide #speeds{max-height:calc(100vw - 118px);overflow-y:auto;overscroll-behavior:contain}
+ .cinema-wide #speeds button{min-height:0;height:clamp(28px,9vw,42px)}
+ .cinema-wide .controls{gap:1.55vh;justify-content:flex-start}
+ .cinema-wide .speed{margin-left:auto}
+ .cinema-wide #screen :is(#total,em){display:inline}
+ .cinema-wide #home{padding:60px 0 12px;align-items:center;justify-content:flex-start}
+ .cinema-wide #home header{top:12px;left:max(var(--edge),env(safe-area-inset-top));right:max(var(--edge),env(safe-area-inset-bottom))}
+ .cinema-wide #home .art{width:64%;height:100%;background-position:center 50%;mask-image:linear-gradient(90deg,transparent,#000 38%)}
+ .cinema-wide #home:after{background:linear-gradient(90deg,#050c17b0,transparent 71%)}
+ .cinema-wide #home .feature{margin:0 0 0 max(5vh,env(safe-area-inset-top));width:49%;text-align:left}
+ .cinema-wide #home .feature h1{width:min(90%,77vw);margin:0 0 5vw}
+ .cinema-wide #home :is(.actions,.meta){justify-content:flex-start}
+ .cinema-wide #home .meta{margin-bottom:5vw}
+ .cinema-wide #home :is(p,#resume){display:none}
+ .cinema-wide #home .actions button{height:clamp(38px,11vw,56px);font-size:clamp(12px,3.5vw,17px);padding:0 1.05em}
+ .cinema-wide #home #restart{margin-top:9px}
+}
+@media(orientation:portrait) and (max-height:630px){
+ .cinema-wide #home .feature{width:60%}
+ .cinema-wide #home .meta{font-size:11px}
+ .cinema-wide #home .actions button{padding:0 .8em}
+ .cinema-wide #screen .controls{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){#screen .hud{transition:none}}
