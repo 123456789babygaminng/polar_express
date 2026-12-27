@@ -24,10 +24,12 @@ function readProgress(){
 readProgress();
 const cc=$('#cc'),languages=$('#languages'),subtitle=$('#subtitles'),caption=subtitle.querySelector('span');
 const tracks={de:$('#sub-de'),en:$('#sub-en')};
-// The current tracks are machine-generated. Only enable them after explicit selection.
-const ccPreference='blackframe.polar.cc.autoOptIn';
-let language='off',activeTrack=null;
-try{language=localStorage.getItem(ccPreference)||'off'}catch{}
+const ccPreference='blackframe.polar.cc';
+let language='de',activeTrack=null;
+try{
+ const previous=localStorage.getItem('blackframe.polar.cc.autoOptIn');
+ language=localStorage.getItem(ccPreference)||previous||'de'
+}catch{}
 const speaker=$('#speaker'),nameToggle=$('#names');
 let showNames=true;
 try{showNames=localStorage.getItem('blackframe.speakers')!=='off'}catch{}
@@ -39,7 +41,12 @@ function paintCaption(){
  speaker.hidden=!showNames||!voice;
  speaker.textContent=voice||'';
  subtitle.dataset.role=cue.id.split('-')[0];
- const text=fragment.textContent.replace(/\s+/g,' ').trim();
+ // Preserve speaker changes and sound cues without inventing names for unlabeled dialogue.
+ let text=fragment.textContent.trim();
+ if(subtitle.dataset.role==='pair'&&!showNames)text=text.replace(/^\([^)]+\)\s*/gm,'– ');
+ const dialogue=subtitle.dataset.role==='pair'||/\n[-–] /.test(text);
+ caption.style.whiteSpace=dialogue?'pre-line':'normal';
+ if(!dialogue)text=text.replace(/\s+/g,' ');
  subtitle.classList.toggle('long',text.length>67);
  caption.textContent=text;
 }
@@ -346,6 +353,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(!languages.hidden)hideCC();else if(!menu.hidden)closeSpeed();else if(isFull())exitFull();else leave();return}
  if(e.target.matches('input')&&e.key.startsWith('Arrow'))return;
  if(e.code==='Space'&&e.target.matches('button:focus-visible')&&e.target!==$('#toggle')&&e.target!==$('#center'))return;
- const fn={KeyC:()=>language==='off'?cc.click():chooseCC('off'),Space:toggle,KeyK:toggle,KeyJ:()=>skip(-10),KeyL:()=>skip(10),ArrowLeft:()=>skip(-10),ArrowRight:()=>skip(10),ArrowUp:()=>adjust(v.volume+.05),ArrowDown:()=>adjust(v.volume-.05),KeyM:()=>$('#mute').click(),KeyF:full,Home:()=>jump(0),End:()=>jump(duration-10)}[e.code];
+ const fn={KeyC:()=>chooseCC(language==='off'?'de':'off'),Space:toggle,KeyK:toggle,KeyJ:()=>skip(-10),KeyL:()=>skip(10),ArrowLeft:()=>skip(-10),ArrowRight:()=>skip(10),ArrowUp:()=>adjust(v.volume+.05),ArrowDown:()=>adjust(v.volume-.05),KeyM:()=>$('#mute').click(),KeyF:full,Home:()=>jump(0),End:()=>jump(duration-10)}[e.code];
  if(fn){e.preventDefault();fn()}
 });
