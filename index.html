@@ -9,8 +9,8 @@
 <meta property="og:image" content="https://polar-express.hey-site.com/wide.jpg">
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 <link rel="icon" href="mark.svg"><link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="cinema.css?v=2">
-<script defer src="player.js?v=2"></script>
+<link rel="stylesheet" href="cinema.css?v=3">
+<script defer src="player.js?v=3"></script>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -54,7 +54,11 @@
 <dl><dt>Regie</dt><dd>Robert Zemeckis</dd><dt>Buchvorlage</dt><dd>Chris Van Allsburg</dd><dt>Originaltitel</dt><dd>The Polar Express</dd></dl>
 <button class="primary" id="watch"><svg><use href="#play"/></svg><span>Abspielen</span></button></article></dialog>
 <section id="screen" hidden aria-label="Videoplayer">
-<video id="film" playsinline preload="none" aria-label="The Polar Express"></video>
+<video id="film" playsinline preload="none" aria-label="The Polar Express">
+<track id="sub-de" kind="subtitles" srclang="de" label="Deutsch (automatisch)" src="de.vtt">
+<track id="sub-en" kind="subtitles" srclang="en" label="English (automatic)" src="en.vtt">
+</video>
+<div id="subtitles" dir="auto" hidden><span></span></div>
 <div class="hud top"><button title="Zurück" aria-label="Zurück" id="leave"><svg><use href="#back"/></svg></button><strong>The Polar Express</strong></div>
 <div class="hud middle"><button id="center" title="Abspielen" aria-label="Abspielen"><svg><use href="#play"/></svg></button></div>
 <div class="spinner" role="status" aria-label="Wird geladen" hidden></div>
@@ -68,7 +72,16 @@
 <div class="volume"><button id="mute" title="Stummschalten" aria-label="Stummschalten"><svg><use href="#sound"/></svg></button><input id="vol" type="range" min="0" max="1" step=".01" value="1" aria-label="Lautstärke"></div>
 <time><span id="current">0:00</span><em> / </em><span id="total">1:40:07</span></time>
 <div class="speed"><button id="rate" title="Geschwindigkeit" aria-label="Geschwindigkeit" aria-expanded="false">1×</button><div id="speeds" hidden></div></div>
-<button id="picture" title="Bild im Bild" aria-label="Bild im Bild"><svg><use href="#pip"/></svg></button>
+<div class="captions">
+<button id="cc" aria-label="Untertitel" title="Untertitel (C)" aria-expanded="false" aria-controls="languages"><span>CC</span></button>
+<div id="languages" role="group" aria-label="Untertitel" hidden>
+<strong>Untertitel</strong>
+<button data-lang="off">Aus</button>
+<button data-lang="de">Deutsch</button>
+<button data-lang="en">English</button>
+<small>Automatisch erstellt</small>
+</div></div>
+<button id="picture"  title="Bild im Bild" aria-label="Bild im Bild"><svg><use href="#pip"/></svg></button>
 <button class="full" aria-label="Vollbild" title="Vollbild"><svg><use href="#expand"/></svg></button>
 </div></div>
 </section>
