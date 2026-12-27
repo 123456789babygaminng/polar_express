@@ -1,11 +1,75 @@
 <!doctype html>
+<html lang="de">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Polar Express</title>
-<style>body{margin:0;background:#000;height:100vh;display:grid;place-items:center}video{width:100%;max-height:100vh}</style>
-<video id="v" controls playsinline></video>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.light.min.js"></script>
-<script>
-const v=document.getElementById('v');
-if(window.Hls&&Hls.isSupported()){const h=new Hls();h.loadSource('https://raw.githubusercontent.com/123456789babygaminng/polar_express/main/film.m3u8');h.attachMedia(v)}else v.src='https://raw.githubusercontent.com/123456789babygaminng/polar_express/main/film.m3u8';
-</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050c17">
+<title>The Polar Express – Blackframe</title>
+<meta name="description" content="Der Polarexpress · 2004 · Ein Weihnachtsabenteuer von Robert Zemeckis.">
+<meta property="og:image" content="https://polar-express.hey-site.com/wide.jpg">
+<link rel="icon" href="mark.svg"><link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="cinema.css">
+<script defer src="player.js"></script>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.2Q5 1.4 7.6 2.8L21 10.6Q23.2 12 21 13.4L7.6 21.2Q5 22.6 5 19.8Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.4" d="M7.5 4v16M16.5 4v16"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.5v5M12 7.5v.1" stroke-width="2.3"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2.5m-4.5 4.6L12 2.5l4.5 4.6M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2ZM15 8q3.5 4 0 8m3-11q6.5 7 0 14"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2Zm14 0 6 6m-6 0 6-6"/></symbol>
+<symbol id="pip" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="11" y="11" width="8" height="6" rx=".7" fill="currentColor" stroke="none"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 1 1 8M4 4v6h6"/></symbol>
+<symbol id="skip" viewBox="0 0 28 28"><path d="M10 5a10.5 10.5 0 1 0 9 0l-4-1M19 1l-4 3 3 4"/></symbol>
+</defs></svg>
+<main id="home">
+<div class="art"></div><div class="flakes" aria-hidden="true"></div>
+<header><div class="brand"><img src="mark.svg" alt="">BLACKFRAME</div>
+<nav aria-label="Filmoptionen">
+<button id="shareBtn" class="round" title="Link teilen" aria-label="Link teilen"><svg><use href="#share"/></svg></button>
+<button class="round full" title="Vollbild" aria-label="Vollbild"><svg><use href="#expand"/></svg></button>
+</nav></header>
+<section class="feature">
+<h1 aria-label="The Polar Express"><img src="title.png" alt="The Polar Express"></h1>
+<div class="meta">2004 <i></i> 1 Std. 40 Min. <i></i> Abenteuer <b>HD</b></div>
+<p>An Heiligabend hält ein geheimnisvoller Zug vor dem Haus eines Jungen. Sein Ziel ist der Nordpol.</p>
+<div id="resume" hidden><div><span></span></div><small></small></div>
+<div class="actions">
+<button class="primary" id="start"><svg><use href="#play"/></svg><span>Abspielen</span></button>
+<button class="second" id="more"><svg><use href="#info"/></svg>Mehr Infos</button>
+</div>
+<button id="restart" hidden><svg><use href="#again"/></svg>Von vorne beginnen</button>
+</section>
+</main>
+<dialog id="details" aria-labelledby="dtitle">
+<div class="banner"><button class="round" aria-label="Schließen" id="dismiss"><svg><use href="#close"/></svg></button></div>
+<article><h2 id="dtitle">Der Polarexpress</h2><div class="meta">2004 <i></i> 1 Std. 40 Min. <i></i> Animation <b>HD</b></div>
+<p>Gibt es den Weihnachtsmann wirklich? Ein Junge, der daran zweifelt, steigt in den Polarexpress. Auf der Fahrt zum Nordpol lernt er andere Kinder kennen und entdeckt, was es heißt, an etwas zu glauben.</p>
+<dl><dt>Regie</dt><dd>Robert Zemeckis</dd><dt>Buchvorlage</dt><dd>Chris Van Allsburg</dd><dt>Originaltitel</dt><dd>The Polar Express</dd></dl>
+<button class="primary" id="watch"><svg><use href="#play"/></svg><span>Abspielen</span></button></article></dialog>
+<section id="screen" hidden aria-label="Videoplayer">
+<video id="film" playsinline preload="none" aria-label="The Polar Express"></video>
+<div class="hud top"><button title="Zurück" aria-label="Zurück" id="leave"><svg><use href="#back"/></svg></button><strong>The Polar Express</strong></div>
+<div class="hud middle"><button id="center" title="Abspielen" aria-label="Abspielen"><svg><use href="#play"/></svg></button></div>
+<div class="spinner" role="status" aria-label="Wird geladen" hidden></div>
+<div id="error" hidden><p>Das Video konnte nicht geladen werden.</p><button class="primary" id="retry">Erneut versuchen</button></div>
+<div class="hud bottom">
+<div id="track"><div class="rail"><i id="buffer"></i><i id="elapsed"></i></div><input id="seek" type="range" min="0" max="6007" step=".1" value="0" aria-label="Filmposition"><output id="bubble" hidden></output></div>
+<div class="controls">
+<button id="toggle" aria-label="Abspielen" title="Abspielen"><svg><use href="#play"/></svg></button>
+<button id="reverse" title="10 Sekunden zurück" aria-label="10 Sekunden zurück"><svg viewBox="0 0 28 28"><use href="#skip"/></svg><small>10</small></button>
+<button id="forward" title="10 Sekunden vor" aria-label="10 Sekunden vor"><svg viewBox="0 0 28 28"><use href="#skip"/></svg><small>10</small></button>
+<div class="volume"><button id="mute" title="Stummschalten" aria-label="Stummschalten"><svg><use href="#sound"/></svg></button><input id="vol" type="range" min="0" max="1" step=".01" value="1" aria-label="Lautstärke"></div>
+<time><span id="current">0:00</span><em> / </em><span id="total">1:40:07</span></time>
+<div class="speed"><button id="rate" title="Geschwindigkeit" aria-label="Geschwindigkeit" aria-expanded="false">1×</button><div id="speeds" hidden></div></div>
+<button id="picture" title="Bild im Bild" aria-label="Bild im Bild"><svg><use href="#pip"/></svg></button>
+<button class="full" aria-label="Vollbild" title="Vollbild"><svg><use href="#expand"/></svg></button>
+</div></div>
+</section>
+<div id="toast" role="status" hidden></div>
+</body></html>
