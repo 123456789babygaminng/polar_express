@@ -269,7 +269,7 @@ html.cinema-wide,html.cinema-wide body{overflow:hidden;overscroll-behavior:none;
 #languages button{width:100%;height:clamp(30px,10cqh,42px);min-height:0;font-size:15px;justify-content:space-between;padding:0 12px}
 #languages button:hover{background:#ffffff14}
 #languages [aria-pressed=true]{color:var(--gold);background:#ffffff10}
-#languages [aria-pressed=true]:after{content:'âœ“'}
+#languages [aria-pressed=true]:after{content:'\2713'}
 @container (width < 490px){
  #screen .controls{gap:2px;justify-content:space-between}
  #screen .controls button{min-width:32px}

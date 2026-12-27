@@ -154,17 +154,15 @@ async function openPlayer(at=0){
    if(H&&H.isSupported()){
      hls=new H({
        startPosition:at, progressive:true, enableWorker:true, lowLatencyMode:false,
-       maxBufferLength:90, maxMaxBufferLength:110, maxBufferSize:40*1024*1024,
+       maxBufferLength:65, maxMaxBufferLength:90, maxBufferSize:32*1024*1024,
        backBufferLength:30
      });
-     // Stream near the playhead. Further ahead, append only complete downloads,
-     // so a retried segment cannot submit the same audio timestamps twice.
+     // Keep the worker fed in small batches even when the network is fast.
+     // A full segment can otherwise send 24 seconds of video to the decoder at once.
      if(hls.config.progressive){
        hls.config.fLoader=class extends hls.config.loader{
          load(context,config,callbacks){
-           const reserve=bufferedAhead(seekBeforeLoad??v.currentTime)/v.playbackRate;
-           const highWaterMark=reserve>=24?Infinity:1536*1024;
-           return super.load(context,{...config,highWaterMark},callbacks)
+           return super.load(context,{...config,highWaterMark:512*1024},callbacks)
          }
        }
      }

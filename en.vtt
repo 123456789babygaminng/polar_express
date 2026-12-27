@@ -1165,21 +1165,50 @@ crew-271
 00:33:58.355 --> 00:34:00.920
 <v Engine crew>I'll tell you what's great, or...</v>
 
+c-fix1
+00:34:42.840 --> 00:34:44.330
+<v Conductor>Problem solved.</v>
+
 c-272
 00:34:44.545 --> 00:34:46.970
 <v Conductor>All ahead, slow!</v>
 
-crew-273
-00:35:56.175 --> 00:35:58.620
-<v Engine crew>Jeepers, that cutter pit's shared off!</v>
+j-fix2
+00:35:33.020 --> 00:35:35.410
+<v Hero Boy>We’re going pretty fast.</v>
 
-j-274
-00:35:58.655 --> 00:36:00.580
-<v Hero Boy>What? Where?</v>
+c-fix3
+00:35:35.640 --> 00:35:38.410
+<v Conductor>Tell the engineer to slow down.</v>
 
-crew-275
-00:36:00.615 --> 00:36:03.600
-<v Engine crew>There! Oh, no!</v>
+g-fix4
+00:35:43.700 --> 00:35:45.360
+<v Hero Girl>Slow down!</v>
+
+crew-fix5
+00:35:55.290 --> 00:35:58.580
+<v Engine crew>Jumping jeepers! That
+cotter pin’s sheared off!</v>
+
+crew-fix6
+00:35:58.680 --> 00:35:59.100
+<v Engine crew>What?</v>
+
+crew-fix7
+00:35:59.120 --> 00:36:00.040
+<v Engine crew>The pin!</v>
+
+crew-fix8
+00:36:00.090 --> 00:36:00.650
+<v Engine crew>Where?</v>
+
+crew-fix9
+00:36:00.670 --> 00:36:02.030
+<v Engine crew>There!</v>
+
+crew-fix10
+00:36:02.230 --> 00:36:03.540
+<v Engine crew>Oh, no!</v>
 
 g-276
 00:36:04.635 --> 00:36:06.160
@@ -1197,63 +1226,182 @@ c-279
 00:36:12.035 --> 00:36:13.640
 <v Conductor>Quick, under the safety bar!</v>
 
-j-280
-00:36:13.935 --> 00:36:17.260
-<v Hero Boy>Is everything... is everything
-all right? What should we do?</v>
+j-fix11
+00:36:13.940 --> 00:36:15.840
+<v Hero Boy>Is everything… is everything all right?</v>
 
-c-281
-00:36:17.295 --> 00:36:22.240
-<v Conductor>Well, considering the fact that we have
-lost communication with the engineer,</v>
+j-fix12
+00:36:15.930 --> 00:36:17.270
+<v Hero Boy>What should we do?</v>
 
-c-282
-00:36:22.275 --> 00:36:25.800
-<v Conductor>We are standing totally exposed
+c-fix13
+00:36:17.330 --> 00:36:21.920
+<v Conductor>Well, considering we’ve lost
+contact with the engineer,</v>
+
+c-fix14
+00:36:22.280 --> 00:36:25.610
+<v Conductor>we’re standing totally exposed
 on the front of the locomotive,</v>
 
-c-283
-00:36:25.855 --> 00:36:29.200
-<v Conductor>The train appears to be
+c-fix15
+00:36:25.830 --> 00:36:29.160
+<v Conductor>the train appears to be
 accelerating uncontrollably,</v>
 
-c-284
-00:36:29.235 --> 00:36:33.120
-<v Conductor>And we are rapidly
+c-fix16
+00:36:29.240 --> 00:36:33.150
+<v Conductor>and we’re rapidly
 approaching Glacier Gulch,</v>
 
-c-285
-00:36:33.155 --> 00:36:38.105
-<v Conductor>Which just happens to be the steepest
-downhill grade in the world. I...</v>
+c-fix17
+00:36:33.180 --> 00:36:36.720
+<v Conductor>which happens to be the steepest
+downhill grade in the world…</v>
 
-c-286
-00:38:38.085 --> 00:38:41.830
-<v Conductor>Well, that is more like it.</v>
+c-fix18
+00:36:37.060 --> 00:36:41.470
+<v Conductor>I suggest we all hold on tightly!</v>
 
-unknown-287
-00:39:51.045 --> 00:39:52.830
-All right!
+crew-fix19
+00:37:02.020 --> 00:37:03.940
+<v Engine crew>Oh, man!</v>
 
-unknown-288
-00:39:56.625 --> 00:39:58.150
-There you go, Louie!
+c-fix20
+00:37:24.220 --> 00:37:28.200
+<v Conductor>The ice has frozen over the tracks!</v>
 
-unknown-289
-00:40:00.565 --> 00:40:02.670
-Toss a Ritchie!
+j-fix21
+00:37:50.480 --> 00:37:53.120
+<v Hero Boy>Help me! Help me!</v>
 
-unknown-290
-00:40:05.365 --> 00:40:06.770
-Horster!
+c-fix22
+00:37:54.040 --> 00:37:55.360
+<v Conductor>Come on!</v>
 
-unknown-291
-00:40:09.415 --> 00:40:10.970
-To the stomach!
+c-fix23
+00:38:01.660 --> 00:38:02.860
+<v Conductor>Look at me!</v>
 
-j-292
-00:40:12.435 --> 00:40:13.630
+c-fix24
+00:38:03.150 --> 00:38:04.420
+<v Conductor>I’m here!</v>
+
+c-fix25
+00:38:07.950 --> 00:38:10.680
+<v Conductor>Young man, good thinking on your part!</v>
+
+crew-fix26
+00:38:16.900 --> 00:38:18.060
+<v Engine crew>Thank you!</v>
+
+c-fix27
+00:38:38.080 --> 00:38:41.780
+<v Conductor>Well, that’s more like it.</v>
+
+c-fix28
+00:38:43.930 --> 00:38:46.580
+<v Conductor>What in the name of Mike…?</v>
+
+c-fix29
+00:38:49.710 --> 00:38:50.940
+<v Conductor>Look!</v>
+
+c-fix30
+00:38:53.650 --> 00:38:56.200
+<v Conductor>Get us the blazes out of here!</v>
+
+c-fix31
+00:39:04.850 --> 00:39:07.150
+<v Conductor>Turn this sled around!</v>
+
+j-fix32
+00:39:24.780 --> 00:39:26.360
+<v Hero Boy>Look there!</v>
+
+c-fix33
+00:39:29.310 --> 00:39:32.340
+<v Conductor>Tracks! Dead ahead!</v>
+
+c-fix34
+00:39:37.760 --> 00:39:39.130
+<v Conductor>Right!</v>
+
+c-fix35
+00:39:44.670 --> 00:39:46.120
+<v Conductor>Left!</v>
+
+c-fix36
+00:39:51.190 --> 00:39:52.670
+<v Conductor>Right!</v>
+
+c-fix37
+00:39:56.260 --> 00:39:58.030
+<v Conductor>Hang a left!</v>
+
+c-fix38
+00:40:00.410 --> 00:40:02.490
+<v Conductor>Turn right!</v>
+
+c-fix39
+00:40:05.300 --> 00:40:07.040
+<v Conductor>Port side!</v>
+
+c-fix40
+00:40:09.240 --> 00:40:11.000
+<v Conductor>To starboard!</v>
+
+j-fix41
+00:40:12.550 --> 00:40:13.780
 <v Hero Boy>My slipper!</v>
+
+g-fix42
+00:40:13.960 --> 00:40:15.450
+<v Hero Girl>You’re going to lose your ticket!</v>
+
+j-fix43
+00:40:15.570 --> 00:40:17.290
+<v Hero Boy>It’s not my ticket, it’s yours!</v>
+
+g-fix44
+00:40:17.410 --> 00:40:18.620
+<v Hero Girl>My ticket!</v>
+
+c-fix45
+00:40:19.320 --> 00:40:21.330
+<v Conductor>Right! Keep up with me! Left!</v>
+
+c-fix46
+00:40:21.940 --> 00:40:24.080
+<v Conductor>Right! Left!</v>
+
+c-fix47
+00:40:25.780 --> 00:40:27.570
+<v Conductor>Right! Left!</v>
+
+c-fix48
+00:40:28.290 --> 00:40:30.640
+<v Conductor>Right! Left!</v>
+
+c-fix49
+00:40:31.010 --> 00:40:33.640
+<v Conductor>Right! Left! Right!</v>
+
+c-fix50
+00:40:34.050 --> 00:40:36.510
+<v Conductor>Left! Right! Left!</v>
+
+g-fix51
+00:40:38.640 --> 00:40:39.930
+<v Hero Girl>Oh, no!</v>
+
+c-fix52
+00:40:41.640 --> 00:40:43.430
+<v Conductor>Brace yourselves!</v>
+
+c-fix53
+00:40:54.840 --> 00:40:56.430
+<v Conductor>Well, that’s more like it.</v>
 
 g-293
 00:40:59.305 --> 00:41:04.210
@@ -3205,4 +3353,3 @@ music-751
 01:37:55.985 --> 01:38:00.090
 <v Singing>People smile as the grass shall bark,
 but they will be here soon.</v>
-

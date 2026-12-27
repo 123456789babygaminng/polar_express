@@ -1168,21 +1168,50 @@ crew-271
 <v Lokpersonal>Ich werde Ihnen sagen,
 was toll ist, oder...</v>
 
+c-fix1
+00:34:42.840 --> 00:34:44.330
+<v Schaffner>Problem gelöst.</v>
+
 c-272
 00:34:44.545 --> 00:34:46.970
 <v Schaffner>Langsam voraus!</v>
 
-crew-273
-00:35:56.175 --> 00:35:58.620
-<v Lokpersonal>Die Sicherung ist ab!</v>
+j-fix2
+00:35:33.020 --> 00:35:35.410
+<v Der Junge>Wir fahren ganz schön schnell.</v>
 
-j-274
-00:35:58.655 --> 00:36:00.580
-<v Der Junge>Was? Wo?</v>
+c-fix3
+00:35:35.640 --> 00:35:38.410
+<v Schaffner>Sag dem Lokführer,
+er soll langsamer fahren.</v>
 
-crew-275
-00:36:00.615 --> 00:36:03.600
-<v Lokpersonal>Dort! Oh, nein!</v>
+g-fix4
+00:35:43.700 --> 00:35:45.360
+<v Das Mädchen>Langsamer!</v>
+
+crew-fix5
+00:35:55.290 --> 00:35:58.580
+<v Lokpersonal>Donnerwetter, der Splint ist abgebrochen!</v>
+
+crew-fix6
+00:35:58.680 --> 00:35:59.100
+<v Lokpersonal>Was?</v>
+
+crew-fix7
+00:35:59.120 --> 00:36:00.040
+<v Lokpersonal>Der Splint!</v>
+
+crew-fix8
+00:36:00.090 --> 00:36:00.650
+<v Lokpersonal>Wo?</v>
+
+crew-fix9
+00:36:00.670 --> 00:36:02.030
+<v Lokpersonal>Da!</v>
+
+crew-fix10
+00:36:02.230 --> 00:36:03.540
+<v Lokpersonal>Oh nein!</v>
 
 g-276
 00:36:04.635 --> 00:36:06.160
@@ -1200,59 +1229,181 @@ c-279
 00:36:12.035 --> 00:36:13.871
 <v Schaffner>Schnell, unter den Sicherheitsbügel!</v>
 
-j-280
-00:36:13.935 --> 00:36:17.260
-<v Der Junge>Ist alles... ist alles in
-Ordnung? Was sollen wir tun?</v>
+j-fix11
+00:36:13.940 --> 00:36:15.840
+<v Der Junge>Ist alles … ist alles in Ordnung?</v>
 
-c-281
-00:36:17.295 --> 00:36:22.240
-<v Schaffner>Nun, wenn man bedenkt, dass wir keinen
-Kontakt mehr zum Lokführer haben,</v>
+j-fix12
+00:36:15.930 --> 00:36:17.270
+<v Der Junge>Was sollen wir tun?</v>
 
-c-282
-00:36:22.275 --> 00:36:25.800
-<v Schaffner>Hier völlig ungeschützt stehen,</v>
+c-fix13
+00:36:17.330 --> 00:36:21.920
+<v Schaffner>Tja, wenn man bedenkt, dass wir den
+Lokführer nicht mehr erreichen,</v>
 
-c-283
-00:36:25.855 --> 00:36:29.200
-<v Schaffner>Der Zug immer schneller wird</v>
+c-fix14
+00:36:22.280 --> 00:36:25.610
+<v Schaffner>dass wir hier vorne auf der
+Lok völlig ungeschützt stehen,</v>
 
-c-284
-00:36:29.235 --> 00:36:33.120
-<v Schaffner>Und wir uns dem Gletschertal nähern,</v>
+c-fix15
+00:36:25.830 --> 00:36:29.160
+<v Schaffner>der Zug immer schneller wird</v>
 
-c-285
-00:36:33.155 --> 00:36:38.105
-<v Schaffner>Der steilsten Abfahrt … Ich …</v>
+c-fix16
+00:36:29.240 --> 00:36:33.150
+<v Schaffner>und wir geradewegs auf die
+Gletscherschlucht zurasen,</v>
 
-c-286
-00:38:38.085 --> 00:38:41.830
-<v Schaffner>Nun, Das ist mehr so.</v>
+c-fix17
+00:36:33.180 --> 00:36:36.720
+<v Schaffner>die steilste Abfahrt der Welt …</v>
 
-unknown-287
-00:39:51.045 --> 00:39:52.830
-In Ordnung!
+c-fix18
+00:36:37.060 --> 00:36:41.470
+<v Schaffner>… schlage ich vor, dass wir
+uns alle gut festhalten!</v>
 
-unknown-288
-00:39:56.625 --> 00:39:58.150
-Da lang!
+crew-fix19
+00:37:02.020 --> 00:37:03.940
+<v Lokpersonal>Oh Mann!</v>
 
-unknown-289
-00:40:00.565 --> 00:40:02.670
-Nach rechts!
+c-fix20
+00:37:24.220 --> 00:37:28.200
+<v Schaffner>Die Gleise sind völlig vereist!</v>
 
-unknown-290
-00:40:05.365 --> 00:40:06.770
-Los!
+j-fix21
+00:37:50.480 --> 00:37:53.120
+<v Der Junge>Hilfe! Helfen Sie mir!</v>
 
-unknown-291
-00:40:09.415 --> 00:40:10.970
-Auf den Bauch!
+c-fix22
+00:37:54.040 --> 00:37:55.360
+<v Schaffner>Komm schon!</v>
 
-j-292
-00:40:12.435 --> 00:40:13.630
-<v Der Junge>Mein Slipper!</v>
+c-fix23
+00:38:01.660 --> 00:38:02.860
+<v Schaffner>Sieh mich an!</v>
+
+c-fix24
+00:38:03.150 --> 00:38:04.420
+<v Schaffner>Hier bin ich!</v>
+
+c-fix25
+00:38:07.950 --> 00:38:10.680
+<v Schaffner>Gut mitgedacht, junger Mann!</v>
+
+crew-fix26
+00:38:16.900 --> 00:38:18.060
+<v Lokpersonal>Danke!</v>
+
+c-fix27
+00:38:38.080 --> 00:38:41.780
+<v Schaffner>Na, so gefällt mir das schon besser.</v>
+
+c-fix28
+00:38:43.930 --> 00:38:46.580
+<v Schaffner>Was zum Kuckuck …?</v>
+
+c-fix29
+00:38:49.710 --> 00:38:50.940
+<v Schaffner>Seht nur!</v>
+
+c-fix30
+00:38:53.650 --> 00:38:56.200
+<v Schaffner>Bringt uns hier raus, zum Donnerwetter!</v>
+
+c-fix31
+00:39:04.850 --> 00:39:07.150
+<v Schaffner>Dreht den Schlitten um!</v>
+
+j-fix32
+00:39:24.780 --> 00:39:26.360
+<v Der Junge>Da drüben!</v>
+
+c-fix33
+00:39:29.310 --> 00:39:32.340
+<v Schaffner>Gleise! Geradeaus!</v>
+
+c-fix34
+00:39:37.760 --> 00:39:39.130
+<v Schaffner>Rechts!</v>
+
+c-fix35
+00:39:44.670 --> 00:39:46.120
+<v Schaffner>Links!</v>
+
+c-fix36
+00:39:51.190 --> 00:39:52.670
+<v Schaffner>Rechts!</v>
+
+c-fix37
+00:39:56.260 --> 00:39:58.030
+<v Schaffner>Und jetzt nach links!</v>
+
+c-fix38
+00:40:00.410 --> 00:40:02.490
+<v Schaffner>Jetzt nach rechts!</v>
+
+c-fix39
+00:40:05.300 --> 00:40:07.040
+<v Schaffner>Backbord!</v>
+
+c-fix40
+00:40:09.240 --> 00:40:11.000
+<v Schaffner>Nach Steuerbord!</v>
+
+j-fix41
+00:40:12.550 --> 00:40:13.780
+<v Der Junge>Mein Hausschuh!</v>
+
+g-fix42
+00:40:13.960 --> 00:40:15.450
+<v Das Mädchen>Du verlierst deine Fahrkarte!</v>
+
+j-fix43
+00:40:15.570 --> 00:40:17.290
+<v Der Junge>Das ist deine Fahrkarte, nicht meine!</v>
+
+g-fix44
+00:40:17.410 --> 00:40:18.620
+<v Das Mädchen>Meine Fahrkarte!</v>
+
+c-fix45
+00:40:19.320 --> 00:40:21.330
+<v Schaffner>Rechts! Bleibt dran! Links!</v>
+
+c-fix46
+00:40:21.940 --> 00:40:24.080
+<v Schaffner>Rechts! Links!</v>
+
+c-fix47
+00:40:25.780 --> 00:40:27.570
+<v Schaffner>Rechts! Links!</v>
+
+c-fix48
+00:40:28.290 --> 00:40:30.640
+<v Schaffner>Rechts! Links!</v>
+
+c-fix49
+00:40:31.010 --> 00:40:33.640
+<v Schaffner>Rechts! Links! Rechts!</v>
+
+c-fix50
+00:40:34.050 --> 00:40:36.510
+<v Schaffner>Links! Rechts! Links!</v>
+
+g-fix51
+00:40:38.640 --> 00:40:39.930
+<v Das Mädchen>Oh nein!</v>
+
+c-fix52
+00:40:41.640 --> 00:40:43.430
+<v Schaffner>Haltet euch fest!</v>
+
+c-fix53
+00:40:54.840 --> 00:40:56.430
+<v Schaffner>Na, schon besser.</v>
 
 g-293
 00:40:59.305 --> 00:41:04.210
@@ -3250,4 +3401,3 @@ music-751
 01:37:55.985 --> 01:38:00.090
 <v Gesang>Die Menschen lächeln, wie das Gras bellen
 wird, aber sie werden bald hier sein.</v>
-
