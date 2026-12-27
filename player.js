@@ -42,6 +42,7 @@ function paintCaption(){
  speaker.textContent=voice||'';
  subtitle.dataset.role=cue.id.split('-')[0];
  // Preserve speaker changes and sound cues without inventing names for unlabeled dialogue.
+ if(!showNames)fragment.querySelectorAll('.ccname').forEach(el=>el.remove());
  let text=fragment.textContent.trim();
  if(subtitle.dataset.role==='pair'&&!showNames)text=text.replace(/^\([^)]+\)\s*/gm,'– ');
  const dialogue=subtitle.dataset.role==='pair'||/\n[-–] /.test(text);
