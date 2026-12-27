@@ -222,11 +222,42 @@ html.cinema-wide,html.cinema-wide body{overflow:hidden;overscroll-behavior:none;
 
 /* Captions follow the video surface, including CSS landscape on mobile. */
 #screen{container-type:size}
-#subtitles{position:absolute;inset:auto 0 7%;text-align:center;pointer-events:none;white-space:pre-line;line-height:1.42;font:600 clamp(14px,2.2vw,40px)/1.44 Manrope,Arial,sans-serif;font-size:clamp(12px,min(3.35cqw,5.1cqh),42px);padding-inline:3%;text-shadow:0 1px 3px #000;transition:bottom .18s ease-out}
-#subtitles span{padding:.1em .32em .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:#000b;color:white;border-radius:.2em}
-#screen:not(.idle) #subtitles{bottom:clamp(92px,17%,155px)}
+#subtitles{
+ --voice:#f7d391;
+ position:absolute;bottom:6%;left:50%;transform:translateX(-50%);
+ width:max-content;max-width:90%;pointer-events:none;isolation:isolate;
+ color:white;font:700 clamp(14px,2vw,40px)/1.28 Manrope,Arial,sans-serif;
+ font-size:clamp(14px,min(3.55cqw,5.25cqh),44px);
+ letter-spacing:.005em;text-align:center;
+ text-shadow:0 1px 2px #000,0 2px 6px #000c,0 0 1px #000;
+ transition:bottom .16s ease-out;
+}
+#subtitles:before{content:'';position:absolute;inset:-1.6em -5em -1.6em;z-index:-1;
+ background:linear-gradient(transparent,#03081052 36%,#03081055 62%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+#subtitles span{display:block;max-width:31em;text-wrap:balance;overflow-wrap:anywhere;-webkit-text-stroke:.026em #0009;paint-order:stroke fill}
+#speaker{display:flex;align-items:center;justify-content:center;gap:.7em;color:var(--voice);
+ font-size:max(10px,.57em);line-height:1.28;letter-spacing:.135em;text-transform:uppercase;
+ margin:0 auto .32em;font-weight:800;text-shadow:0 1px 2px #000,0 0 5px #000,0 1px 10px #000b}
+#speaker:before,#speaker:after{content:'';height:1px;width:2.1em;background:linear-gradient(90deg,transparent,currentColor);opacity:.85}
+#speaker:after{transform:rotate(180deg)}
+#subtitles[data-role=j]{--voice:#9ddbff}
+#subtitles[data-role=g],#subtitles[data-role=mother]{--voice:#ffbcdd}
+#subtitles[data-role=b],#subtitles[data-role=s]{--voice:#9ef2d9}
+#subtitles[data-role=k],#subtitles[data-role=h]{--voice:#d6c1ff}
+#subtitles[data-role=t],#subtitles[data-role=father]{--voice:#ffb598}
+#subtitles.long{font-size:clamp(13px,min(3.1cqw,4.7cqh),40px)}
+#screen:not(.idle) #subtitles{bottom:clamp(95px,18%,152px)}
+#screen:has(#languages:not([hidden]),#speeds:not([hidden])) #subtitles{visibility:hidden}
 @container (aspect-ratio < 1){
- #screen #subtitles,#screen:not(.idle) #subtitles{bottom:calc(50% - 24cqw);font-size:clamp(12px,3.55cqw,24px)}
+ #screen #subtitles,#screen:not(.idle) #subtitles{bottom:max(100px,calc(50% - 25cqw));font-size:clamp(14px,3.8cqw,27px);max-width:94%}
+ #screen #subtitles.long{font-size:clamp(13px,3.45cqw,25px)}
+ #screen:has(#subtitles:not([hidden])) #center{transform:translateY(-42px)}
+}
+@container (height < 470px) and (aspect-ratio > 1){
+ #screen:not(.idle) #subtitles{bottom:88px}
+ #screen:not(.idle) #subtitles.long{font-size:min(3.1cqw,4.5cqh)}
+ #screen:has(#subtitles:not([hidden])) #center{transform:translateY(-42px);width:48px;height:48px;font-size:16px}
 }
 .captions{position:relative}
 #cc span{font-size:.77em;font-weight:800;line-height:1.2;letter-spacing:-.04em;border:1.8px solid;border-radius:4px;padding:.05em .24em}
@@ -238,7 +269,7 @@ html.cinema-wide,html.cinema-wide body{overflow:hidden;overscroll-behavior:none;
 #languages button{width:100%;height:clamp(30px,10cqh,42px);min-height:0;font-size:15px;justify-content:space-between;padding:0 12px}
 #languages button:hover{background:#ffffff14}
 #languages [aria-pressed=true]{color:var(--gold);background:#ffffff10}
-#languages [aria-pressed=true]:after{content:'✓'}
+#languages [aria-pressed=true]:after{content:'âœ“'}
 @container (width < 490px){
  #screen .controls{gap:2px;justify-content:space-between}
  #screen .controls button{min-width:32px}
@@ -254,3 +285,8 @@ html.cinema-wide,html.cinema-wide body{overflow:hidden;overscroll-behavior:none;
  #languages small{display:none}
  #languages{padding:5px}
 }
+
+#languages #names{border-top:1px solid #ffffff24;border-radius:0;margin-top:4px;padding-top:2px;color:var(--silver);font-weight:550;font-size:13px;background:transparent}
+#languages #names[aria-pressed=true]:after{color:var(--gold)}
+#languages #names:disabled{opacity:.42;cursor:default}
+@media (prefers-reduced-motion:reduce){#subtitles{transition:none}}

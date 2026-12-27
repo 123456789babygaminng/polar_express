@@ -26,18 +26,35 @@ const cc=$('#cc'),languages=$('#languages'),subtitle=$('#subtitles'),caption=sub
 const tracks={de:$('#sub-de'),en:$('#sub-en')};
 let language='de',activeTrack=null;
 try{language=localStorage.getItem('blackframe.cc')||'de'}catch{}
+const speaker=$('#speaker'),nameToggle=$('#names');
+let showNames=true;
+try{showNames=localStorage.getItem('blackframe.speakers')!=='off'}catch{}
 function paintCaption(){
  const cue=activeTrack?.activeCues?.[0];
  subtitle.hidden=!cue||v.seeking||screenBox.hidden||document.pictureInPictureElement===v;
- if(!subtitle.hidden)caption.replaceChildren(cue.getCueAsHTML());
+ if(subtitle.hidden)return;
+ const fragment=cue.getCueAsHTML(),voice=fragment.querySelector('[title]')?.title;
+ speaker.hidden=!showNames||!voice;
+ speaker.textContent=voice||'';
+ subtitle.dataset.role=cue.id.split('-')[0];
+ const text=fragment.textContent.replace(/\s+/g,' ').trim();
+ subtitle.classList.toggle('long',text.length>67);
+ caption.textContent=text;
 }
+nameToggle.setAttribute('aria-pressed',showNames);
+nameToggle.onclick=()=>{
+ showNames=!showNames;
+ try{localStorage.setItem('blackframe.speakers',showNames?'on':'off')}catch{}
+ nameToggle.setAttribute('aria-pressed',showNames);paintCaption()
+};
 function selectLanguage(value){
  language=['de','en','off'].includes(value)?value:'de';
+ nameToggle.disabled=language==='off';
  activeTrack=tracks[language]?.track||null;
  for(const el of Object.values(tracks)){
    el.track.mode=el.track!==activeTrack?'disabled':document.pictureInPictureElement===v?'showing':'hidden'
  }
- for(const button of languages.querySelectorAll('button'))button.setAttribute('aria-pressed',button.dataset.lang===language);
+ for(const button of languages.querySelectorAll('[data-lang]'))button.setAttribute('aria-pressed',button.dataset.lang===language);
  cc.classList.toggle('on',!!activeTrack);paintCaption()
 }
 function hideCC(){languages.hidden=true;cc.setAttribute('aria-expanded','false')}
@@ -50,7 +67,7 @@ for(const el of Object.values(tracks)){
  el.onload=paintCaption;
  el.onerror=()=>{if(el.track===activeTrack)toast('Untertitel konnten nicht geladen werden')}
 }
-for(const btn of languages.querySelectorAll('button'))btn.onclick=()=>chooseCC(btn.dataset.lang);
+for(const btn of languages.querySelectorAll('[data-lang]'))btn.onclick=()=>chooseCC(btn.dataset.lang);
 cc.onclick=()=>{closeSpeed();languages.hidden=!languages.hidden;cc.setAttribute('aria-expanded',!languages.hidden);show()};
 v.addEventListener('loadedmetadata',()=>selectLanguage(language));
 v.addEventListener('seeking',()=>{subtitle.hidden=true});
