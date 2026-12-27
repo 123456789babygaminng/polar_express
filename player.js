@@ -101,7 +101,37 @@ function busy(on){
  clearTimeout(waitingTimer);$('.spinner').hidden=true;
  if(on)waitingTimer=setTimeout(()=>{if(!screenBox.hidden&&$('#error').hidden){$('.spinner').hidden=false;$('#center').hidden=true}},280)
 }
+// Use the range containing the playhead. A later, disjoint range cannot feed audio.
+function bufferedAhead(t){
+ // The opening video frame starts 100 ms after the first decode timestamp.
+ const b=v.buffered,limit=t===0 ? .15 : t+.05;
+ for(let i=0;i<b.length;i++){
+   if(b.start(i)<=limit&&b.end(i)>t)return b.end(i)-t
+ }
+ return 0
+}
+let priming=false,primeTimer;
+function cancelPrime(){
+ priming=false;clearTimeout(primeTimer);primeTimer=null
+}
+function checkPrime(){
+ if(!priming||seekBeforeLoad!==null||v.seeking||v.readyState<2)return;
+ const t=v.currentTime,ahead=bufferedAhead(t);
+ if(ahead>=6*v.playbackRate||t+ahead>=duration-.15)play();
+ // Some devices cap preload while paused. Never leave a playable frame waiting indefinitely.
+ else if(!primeTimer)primeTimer=setTimeout(play,8000)
+}
+function prime(){
+ cancelPrime();priming=true;
+ if(!v.paused)v.pause();
+ icon($('#toggle'),'pause','Pause');$('#center').hidden=true;busy(true);
+ checkPrime()
+}
+function pausedUI(){
+ busy(false);remember();icon($('#toggle'),'play','Abspielen');$('#center').hidden=!$('#error').hidden;show()
+}
 function fail(){
+ cancelPrime();
  if(screenBox.hidden)return;
  busy(false);v.pause();$('#error').hidden=false;$('#center').hidden=true;show();
 }
@@ -114,7 +144,7 @@ function loadEngine(){
 const native=v.canPlayType('application/vnd.apple.mpegurl')&&/Apple/.test(navigator.vendor);
 if(!native)loadEngine();
 async function openPlayer(at=0){
- const id=++session;
+ const id=++session;cancelPrime();v.preload="auto";
  if(details.open)details.close();
  if(hls){hls.destroy();hls=null}
  recovered=false;seekBeforeLoad=at;screenBox.hidden=false;home.hidden=true;$('#error').hidden=$('#center').hidden=true;
@@ -124,26 +154,46 @@ async function openPlayer(at=0){
    if(H&&H.isSupported()){
      hls=new H({
        startPosition:at, progressive:true, enableWorker:true, lowLatencyMode:false,
-       maxBufferLength:65, maxMaxBufferLength:90, maxBufferSize:32*1024*1024,
-       backBufferLength:30, fragLoadingTimeOut:35000
+       maxBufferLength:90, maxMaxBufferLength:110, maxBufferSize:40*1024*1024,
+       backBufferLength:30
      });
+     // Stream near the playhead. Further ahead, append only complete downloads,
+     // so a retried segment cannot submit the same audio timestamps twice.
+     if(hls.config.progressive){
+       hls.config.fLoader=class extends hls.config.loader{
+         load(context,config,callbacks){
+           const reserve=bufferedAhead(seekBeforeLoad??v.currentTime)/v.playbackRate;
+           const highWaterMark=reserve>=24?Infinity:1536*1024;
+           return super.load(context,{...config,highWaterMark},callbacks)
+         }
+       }
+     }
+     hls.on(H.Events.BUFFER_APPENDED,checkPrime);
      hls.on(H.Events.ERROR,(_,data)=>{
        if(id!==session||!data.fatal)return;
        if(data.type===H.ErrorTypes.MEDIA_ERROR&&!recovered){recovered=true;hls.recoverMediaError()}else fail()
      });
-     hls.loadSource(src);hls.attachMedia(v)
+     hls.loadSource(src);hls.attachMedia(v);prime();return
    }else if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=src;else return fail()
  }else v.src=src;
  play()
 }
 function play(){
+ cancelPrime();
  const id=session;
  v.play().catch(e=>{if(id!==session||e.name==='AbortError')return;busy(false);if(e.name==='NotAllowedError')$('#center').hidden=false;else fail()})
 }
-function toggle(){if(!$('#error').hidden)return;v.paused?play():v.pause();show()}
+function toggle(){
+ if(!$('#error').hidden)return;
+ if(priming){cancelPrime();pausedUI();return}
+ if(!v.paused)v.pause();
+ else if(hls&&bufferedAhead(v.currentTime)<1)prime();
+ else play();
+ show()
+}
 function leave(){
  if(touchDevice&&isFull())exitFull();
- remember();session++;clearTimeout(skipTimer);queuedTime=null;hideCC();subtitle.hidden=true;menu.hidden=true;$('#rate').setAttribute('aria-expanded','false');
+ cancelPrime();remember();session++;clearTimeout(skipTimer);queuedTime=null;hideCC();subtitle.hidden=true;menu.hidden=true;$('#rate').setAttribute('aria-expanded','false');
  v.pause();busy(false);screenBox.hidden=true;home.hidden=false;
  if(hls){hls.destroy();hls=null}
  v.removeAttribute('src');v.load();drag=false;seekBeforeLoad=null;readProgress();window.scrollTo(0,0);
@@ -157,13 +207,15 @@ v.onloadedmetadata=()=>{
  if(isFinite(v.duration)&&v.duration>0)duration=v.duration;
  seek.max=duration;$('#total').textContent=clock(duration);
  if(seekBeforeLoad!==null&&seekBeforeLoad>0)v.currentTime=clamp(seekBeforeLoad,0,duration);
- seekBeforeLoad=null
+ seekBeforeLoad=null;checkPrime()
 };
 v.ondurationchange=()=>{if(isFinite(v.duration)&&v.duration>0){duration=v.duration;seek.max=duration;$('#total').textContent=clock(duration)}};
-v.onplay=()=>{icon($('#toggle'),'pause','Pause');$('#center').hidden=true;show()};
+v.onplay=()=>{cancelPrime();icon($('#toggle'),'pause','Pause');$('#center').hidden=true;show()};
 v.onplaying=()=>{busy(false);$('#center').hidden=true;show()};
-v.onpause=()=>{busy(false);remember();icon($('#toggle'),'play','Abspielen');$('#center').hidden=!$('#error').hidden;show()};
-v.onwaiting=()=>busy(true);v.oncanplay=()=>busy(false);v.onseeked=()=>{busy(false);remember()};
+v.onpause=()=>{if(!priming&&v.paused)pausedUI()};
+v.onwaiting=()=>busy(true);
+v.oncanplay=()=>priming?checkPrime():busy(false);
+v.onseeked=()=>{if(priming)checkPrime();else busy(false);remember()};
 v.onended=()=>{try{localStorage.removeItem(key)}catch{}leave()};
 v.onerror=()=>{if(!hls&&v.getAttribute('src'))fail()};
 const currentLabel=$('#current'),bufferBar=$('#buffer'),playedBar=$('#elapsed');
@@ -174,8 +226,7 @@ function update(t){
    currentLabel.textContent=stamp;
    seek.setAttribute('aria-valuetext',stamp+' von '+clock(duration));
  }
- let end=t;
- for(let i=0;i<v.buffered.length;i++)if(v.buffered.start(i)<=t+.5&&v.buffered.end(i)>=t)end=v.buffered.end(i);
+ const end=t+bufferedAhead(t);
  bufferBar.style.transform='scaleX('+Math.min(1,end/duration)+')';
 }
 v.ontimeupdate=()=>{if(!drag&&queuedTime===null&&seekBeforeLoad===null&&!screenBox.classList.contains('idle'))update(v.currentTime);if(Date.now()-saveAt>3500){remember();saveAt=Date.now()}};
@@ -191,7 +242,12 @@ function skip(delta){
 function jump(t){
  clearTimeout(skipTimer);queuedTime=null;
  t=clamp(t,0,duration);
- if(!v.readyState&&seekBeforeLoad!==null)seekBeforeLoad=t;else if(Math.abs(v.currentTime-t)>.03)v.currentTime=t;
+ if(!v.readyState&&seekBeforeLoad!==null)seekBeforeLoad=t;
+ else if(Math.abs(v.currentTime-t)>.03){
+   const refill=hls&&(priming||(!v.paused&&bufferedAhead(t)<1));
+   v.currentTime=t;
+   if(refill)prime()
+ }
  update(t);show()
 }
 $('#reverse').onclick=()=>skip(-10);
@@ -218,8 +274,8 @@ v.onvolumechange=()=>{
 function closeSpeed(){menu.hidden=true;$('#rate').setAttribute('aria-expanded','false');show()}
 $('#rate').onclick=()=>{hideCC();menu.hidden=!menu.hidden;$('#rate').setAttribute('aria-expanded',!menu.hidden);show()};
 for(const r of [.5,.75,1,1.25,1.5,1.75,2]){
- const btn=document.createElement('button');btn.textContent=r===1?'Normal':r.toLocaleString('de-DE')+'×';btn.setAttribute('aria-pressed',r===1);
- btn.onclick=()=>{v.defaultPlaybackRate=v.playbackRate=r;$('#rate').textContent=r.toLocaleString('de-DE')+'×';for(const el of menu.children)el.setAttribute('aria-pressed',el===btn);closeSpeed()};menu.append(btn)
+ const btn=document.createElement('button');btn.textContent=r===1?'Normal':r.toLocaleString('de-DE')+'Ã—';btn.setAttribute('aria-pressed',r===1);
+ btn.onclick=()=>{v.defaultPlaybackRate=v.playbackRate=r;$('#rate').textContent=r.toLocaleString('de-DE')+'Ã—';for(const el of menu.children)el.setAttribute('aria-pressed',el===btn);closeSpeed()};menu.append(btn)
 }
 screenBox.addEventListener('pointerdown',e=>{if(!e.target.closest('.speed')&&!menu.hidden)closeSpeed()});
 // Prefer native fullscreen. Keep the whole player usable if the browser refuses orientation lock.
@@ -258,7 +314,7 @@ async function full(){
    }
    if(!nativeFull()){
      if(touchDevice)inlineFull=true;
-     else toast('Vollbild ist hier nicht verfügbar')
+     else toast('Vollbild ist hier nicht verfÃ¼gbar')
    }
    syncFull()
  }finally{changing=false}
@@ -271,7 +327,7 @@ document.addEventListener('fullscreenchange',syncFull);
 document.addEventListener('webkitfullscreenchange',syncFull);
 window.addEventListener('pagehide',()=>{if(landscape)exitFull()});
 $('#picture').hidden=!document.pictureInPictureEnabled;
-$('#picture').onclick=async()=>{try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else await v.requestPictureInPicture()}catch{toast('Bild im Bild ist hier nicht verfügbar')}};
+$('#picture').onclick=async()=>{try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else await v.requestPictureInPicture()}catch{toast('Bild im Bild ist hier nicht verfÃ¼gbar')}};
 screenBox.onpointermove=e=>{if(e.pointerType==='mouse')show()};
 screenBox.onfocusin=show;
 v.onclick=e=>{
