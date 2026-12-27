@@ -274,8 +274,8 @@ v.onvolumechange=()=>{
 function closeSpeed(){menu.hidden=true;$('#rate').setAttribute('aria-expanded','false');show()}
 $('#rate').onclick=()=>{hideCC();menu.hidden=!menu.hidden;$('#rate').setAttribute('aria-expanded',!menu.hidden);show()};
 for(const r of [.5,.75,1,1.25,1.5,1.75,2]){
- const btn=document.createElement('button');btn.textContent=r===1?'Normal':r.toLocaleString('de-DE')+'Ã—';btn.setAttribute('aria-pressed',r===1);
- btn.onclick=()=>{v.defaultPlaybackRate=v.playbackRate=r;$('#rate').textContent=r.toLocaleString('de-DE')+'Ã—';for(const el of menu.children)el.setAttribute('aria-pressed',el===btn);closeSpeed()};menu.append(btn)
+ const btn=document.createElement('button');btn.textContent=r===1?'Normal':r.toLocaleString('de-DE')+'×';btn.setAttribute('aria-pressed',r===1);
+ btn.onclick=()=>{v.defaultPlaybackRate=v.playbackRate=r;$('#rate').textContent=r.toLocaleString('de-DE')+'×';for(const el of menu.children)el.setAttribute('aria-pressed',el===btn);closeSpeed()};menu.append(btn)
 }
 screenBox.addEventListener('pointerdown',e=>{if(!e.target.closest('.speed')&&!menu.hidden)closeSpeed()});
 // Prefer native fullscreen. Keep the whole player usable if the browser refuses orientation lock.
@@ -314,7 +314,7 @@ async function full(){
    }
    if(!nativeFull()){
      if(touchDevice)inlineFull=true;
-     else toast('Vollbild ist hier nicht verfÃ¼gbar')
+     else toast('Vollbild ist hier nicht verfügbar')
    }
    syncFull()
  }finally{changing=false}
@@ -327,7 +327,7 @@ document.addEventListener('fullscreenchange',syncFull);
 document.addEventListener('webkitfullscreenchange',syncFull);
 window.addEventListener('pagehide',()=>{if(landscape)exitFull()});
 $('#picture').hidden=!document.pictureInPictureEnabled;
-$('#picture').onclick=async()=>{try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else await v.requestPictureInPicture()}catch{toast('Bild im Bild ist hier nicht verfÃ¼gbar')}};
+$('#picture').onclick=async()=>{try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else await v.requestPictureInPicture()}catch{toast('Bild im Bild ist hier nicht verfügbar')}};
 screenBox.onpointermove=e=>{if(e.pointerType==='mouse')show()};
 screenBox.onfocusin=show;
 v.onclick=e=>{
